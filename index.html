@@ -7,34 +7,76 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Mesob-inspired palette: deep blue (brand) + gold (accent)
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Ethiopic"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50:  '#eef4fc',
+              100: '#d9e6f8',
+              200: '#b8d0f1',
+              300: '#8bb1e6',
+              400: '#5a8ad6',
+              500: '#2f66bf',
+              600: '#1f4f9f',
+              700: '#1a3f80',
+              800: '#173564',
+              900: '#122a50',
+              950: '#0a1a35'
+            },
+            gold: {
+              50:  '#fdf8e7',
+              100: '#faefc2',
+              200: '#f5df8a',
+              300: '#efcb4d',
+              400: '#e6b625',
+              500: '#d4a017',
+              600: '#b57f10',
+              700: '#8f5f10',
+              800: '#744b14',
+              900: '#613e15'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="bg-brand-50/60 dark:bg-brand-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 font-sans">
 
   <!-- TOP BAR / HEADER -->
-  <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 shadow-sm">
+  <header class="bg-white dark:bg-brand-900 border-b-4 border-gold-500 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <div class="p-2 bg-brand-500 text-white rounded-lg shadow-sm">
+        <div class="p-2 bg-brand-700 text-gold-400 rounded-lg shadow-sm ring-2 ring-gold-500/60">
           <i data-lucide="presentation" class="w-6 h-6"></i>
         </div>
         <div>
-          <h1 class="font-bold text-lg leading-tight text-slate-900 dark:text-white">ወርቃማዉ ሰኞ</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Automated Weekly Schedule & Slide Formatting</p>
+          <h1 class="font-bold text-lg leading-tight text-brand-800 dark:text-gold-300">ወርቃማዉ ሰኞ</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-300">Automated Weekly Schedule & Slide Formatting</p>
         </div>
       </div>
-      
+
       <div class="flex items-center space-x-3">
         <!-- Permanent Program Info Pill -->
-        <div class="hidden sm:flex items-center space-x-2 bg-slate-100 dark:bg-slate-700/60 px-3 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300">
-          <i data-lucide="flag" class="w-3.5 h-3.5 text-brand-500"></i>
+        <div class="hidden sm:flex items-center space-x-2 bg-gold-50 dark:bg-brand-800 border border-gold-200 dark:border-gold-600/40 px-3 py-1.5 rounded-full text-xs font-medium text-brand-800 dark:text-gold-200">
+          <i data-lucide="flag" class="w-3.5 h-3.5 text-gold-600 dark:text-gold-400"></i>
           <span>Program Start: <strong>06 ሐምሌ 2018</strong></span>
         </div>
 
         <!-- Dark Mode Toggle -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 text-brand-600 hover:text-brand-800 dark:text-gold-300 dark:hover:text-gold-200 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-800 transition">
           <i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i>
         </button>
       </div>
@@ -46,43 +88,43 @@
 
     <!-- OVERVIEW STATS CARDS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-4">
-        <div class="p-3 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl">
+      <div class="bg-white dark:bg-brand-900 rounded-xl p-5 border border-brand-100 dark:border-brand-700 border-l-4 border-l-brand-600 shadow-sm flex items-center space-x-4">
+        <div class="p-3 bg-brand-50 dark:bg-brand-800 text-brand-600 dark:text-brand-300 rounded-xl">
           <i data-lucide="calendar-range" class="w-6 h-6"></i>
         </div>
         <div>
           <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Current Week</p>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white" id="statCurrentWeek">Week --</h3>
+          <h3 class="text-xl font-bold text-brand-900 dark:text-white" id="statCurrentWeek">Week --</h3>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-4">
-        <div class="p-3 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
+      <div class="bg-white dark:bg-brand-900 rounded-xl p-5 border border-brand-100 dark:border-brand-700 border-l-4 border-l-gold-500 shadow-sm flex items-center space-x-4">
+        <div class="p-3 bg-gold-50 dark:bg-gold-900/30 text-gold-600 dark:text-gold-400 rounded-xl">
           <i data-lucide="users" class="w-6 h-6"></i>
         </div>
         <div>
           <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Sessions</p>
-          <h3 class="text-xl font-bold text-slate-900 dark:text-white" id="statTotalSessions">0</h3>
+          <h3 class="text-xl font-bold text-brand-900 dark:text-white" id="statTotalSessions">0</h3>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-4">
-        <div class="p-3 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl">
+      <div class="bg-white dark:bg-brand-900 rounded-xl p-5 border border-brand-100 dark:border-brand-700 border-l-4 border-l-brand-600 shadow-sm flex items-center space-x-4">
+        <div class="p-3 bg-brand-50 dark:bg-brand-800 text-brand-600 dark:text-brand-300 rounded-xl">
           <i data-lucide="clock" class="w-6 h-6"></i>
         </div>
         <div>
           <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Next Monday</p>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate" id="statNextDate">--</h3>
+          <h3 class="text-sm font-bold text-brand-900 dark:text-white truncate" id="statNextDate">--</h3>
         </div>
       </div>
 
-      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center space-x-4">
-        <div class="p-3 bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 rounded-xl">
+      <div class="bg-white dark:bg-brand-900 rounded-xl p-5 border border-brand-100 dark:border-brand-700 border-l-4 border-l-gold-500 shadow-sm flex items-center space-x-4">
+        <div class="p-3 bg-gold-50 dark:bg-gold-900/30 text-gold-600 dark:text-gold-400 rounded-xl">
           <i data-lucide="user-check" class="w-6 h-6"></i>
         </div>
         <div>
           <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Next Presenter</p>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate" id="statNextPresenter">None Scheduled</h3>
+          <h3 class="text-sm font-bold text-brand-900 dark:text-white truncate" id="statNextPresenter">None Scheduled</h3>
         </div>
       </div>
     </div>
@@ -92,37 +134,37 @@
 
       <!-- LEFT COLUMN: SCHEDULE MANAGEMENT (2 COLS) -->
       <div class="lg:col-span-2 space-y-6">
-        
+
         <!-- CONTROL BAR (Search & Add Button) -->
-        <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="bg-white dark:bg-brand-900 p-4 rounded-xl border border-brand-100 dark:border-brand-700 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="relative w-full sm:w-72">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input 
-              type="text" 
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-brand-400"></i>
+            <input
+              type="text"
               id="searchInput"
               oninput="renderScheduleTable()"
-              placeholder="Search presenter or topic..." 
-              class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"
+              placeholder="Search presenter or topic..."
+              class="w-full pl-9 pr-4 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"
             >
           </div>
 
           <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
-            <button 
+            <button
               onclick="openAddModal()"
-              class="w-full sm:w-auto px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white font-medium text-sm rounded-lg flex items-center justify-center space-x-2 shadow-sm transition"
+              class="w-full sm:w-auto px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm rounded-lg flex items-center justify-center space-x-2 shadow-sm transition border-b-2 border-gold-500"
             >
-              <i data-lucide="plus" class="w-4 h-4"></i>
+              <i data-lucide="plus" class="w-4 h-4 text-gold-300"></i>
               <span>Schedule Monday Session</span>
             </button>
           </div>
         </div>
 
         <!-- TABLE OF PRESENTATIONS -->
-        <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+        <div class="bg-white dark:bg-brand-900 rounded-xl border border-brand-100 dark:border-brand-700 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <tr class="bg-brand-700 dark:bg-brand-800 border-b-2 border-gold-500 text-xs font-semibold text-white dark:text-gold-200 uppercase tracking-wider">
                   <th class="py-3 px-4">Week</th>
                   <th class="py-3 px-4">Monday Date</th>
                   <th class="py-3 px-4">Presenter</th>
@@ -132,15 +174,15 @@
                   <th class="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="scheduleTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60 text-slate-700 dark:text-slate-200">
+              <tbody id="scheduleTableBody" class="divide-y divide-brand-50 dark:divide-brand-800 text-slate-700 dark:text-slate-200">
                 <!-- Dynamically Rendered -->
               </tbody>
             </table>
           </div>
-          
+
           <!-- Empty State -->
           <div id="emptyState" class="hidden py-12 text-center text-slate-400 dark:text-slate-500">
-            <i data-lucide="calendar-x" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+            <i data-lucide="calendar-x" class="w-12 h-12 mx-auto mb-2 opacity-50 text-gold-500"></i>
             <p class="text-sm font-medium">No presentations scheduled yet. Click 'Schedule Monday Session' to add one.</p>
           </div>
         </div>
@@ -149,14 +191,14 @@
 
       <!-- RIGHT COLUMN: AUTOMATED TITLE SLIDE PREVIEW (1 COL) -->
       <div class="lg:col-span-1">
-        <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm sticky top-24 space-y-4">
-          
-          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
-            <h2 class="font-bold text-slate-900 dark:text-white flex items-center space-x-2">
-              <i data-lucide="file-text" class="w-4 h-4 text-brand-500"></i>
+        <div class="bg-white dark:bg-brand-900 rounded-xl border border-brand-100 dark:border-brand-700 p-5 shadow-sm sticky top-24 space-y-4">
+
+          <div class="flex items-center justify-between border-b border-gold-200 dark:border-gold-600/30 pb-3">
+            <h2 class="font-bold text-brand-800 dark:text-white flex items-center space-x-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-gold-600 dark:text-gold-400"></i>
               <span>PowerPoint Cover Text</span>
             </h2>
-            <span class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 px-2 py-0.5 rounded font-mono">Live Format</span>
+            <span class="text-xs bg-gold-50 dark:bg-brand-800 text-gold-700 dark:text-gold-300 px-2 py-0.5 rounded font-mono border border-gold-200 dark:border-gold-600/30">Live Format</span>
           </div>
 
           <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -164,11 +206,12 @@
           </p>
 
           <!-- SLIDE PREVIEW BOX -->
-          <div id="slidePreviewCard" class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl p-6 shadow-md flex flex-col justify-between min-h-[220px] relative overflow-hidden border border-slate-700">
-            <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-brand-500/10 rounded-full blur-2xl"></div>
-            
-            <div>
-              <div class="flex items-center justify-between text-xs text-brand-400 font-mono tracking-wider font-semibold uppercase mb-2">
+          <div id="slidePreviewCard" class="bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600 text-white rounded-xl p-6 shadow-md flex flex-col justify-between min-h-[220px] relative overflow-hidden border border-gold-500/50">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600"></div>
+            <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-gold-500/20 rounded-full blur-2xl"></div>
+
+            <div class="mt-2">
+              <div class="flex items-center justify-between text-xs text-gold-300 font-mono tracking-wider font-semibold uppercase mb-2">
                 <span id="previewWeek">Week # --</span>
                 <span id="previewDate">DD/MM/YYYY</span>
               </div>
@@ -177,24 +220,24 @@
               </h3>
             </div>
 
-            <div class="pt-6 border-t border-slate-700/60 mt-4 flex justify-between items-end">
+            <div class="pt-6 border-t border-gold-500/40 mt-4 flex justify-between items-end">
               <div>
-                <p class="text-[10px] text-slate-400 uppercase tracking-widest">Presenter</p>
-                <p id="previewPresenter" class="text-sm font-semibold text-slate-100">--</p>
+                <p class="text-[10px] text-gold-300/80 uppercase tracking-widest">Presenter</p>
+                <p id="previewPresenter" class="text-sm font-semibold text-white">--</p>
               </div>
               <div class="text-right">
-                <p class="text-[10px] text-slate-400 uppercase tracking-widest">Format</p>
-                <p class="text-xs text-slate-300 font-mono">Standard Slide</p>
+                <p class="text-[10px] text-gold-300/80 uppercase tracking-widest">Format</p>
+                <p class="text-xs text-brand-100 font-mono">Standard Slide</p>
               </div>
             </div>
           </div>
 
           <!-- DOWNLOAD ATTACHED FILE BUTTON (IF PRESENT) -->
           <div id="attachedFileContainer" class="hidden">
-            <button 
+            <button
               id="downloadAttachedFileBtn"
               onclick="downloadAttachedFile()"
-              class="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg flex items-center justify-center space-x-2 transition shadow-sm"
+              class="w-full py-2 px-3 bg-gold-500 hover:bg-gold-600 text-brand-950 font-semibold text-xs rounded-lg flex items-center justify-center space-x-2 transition shadow-sm"
             >
               <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
               <span id="attachedFileNameText">Download Attached Presentation</span>
@@ -203,18 +246,18 @@
 
           <!-- ACTIONS FOR SLIDE TEXT -->
           <div class="space-y-2 pt-2">
-            <button 
+            <button
               onclick="copySlideText()"
-              class="w-full py-2 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-medium text-xs rounded-lg flex items-center justify-center space-x-2 transition"
+              class="w-full py-2 px-3 bg-brand-50 hover:bg-brand-100 dark:bg-brand-800 dark:hover:bg-brand-700 text-brand-700 dark:text-brand-100 font-medium text-xs rounded-lg flex items-center justify-center space-x-2 transition"
             >
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               <span>Copy Formatted Title Slide Text</span>
             </button>
-            <button 
+            <button
               onclick="downloadSlideHTML()"
-              class="w-full py-2 px-3 bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/30 dark:hover:bg-brand-900/40 text-brand-700 dark:text-brand-300 font-medium text-xs rounded-lg flex items-center justify-center space-x-2 transition border border-brand-200 dark:border-brand-800"
+              class="w-full py-2 px-3 bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs rounded-lg flex items-center justify-center space-x-2 transition border-b-2 border-gold-500"
             >
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <i data-lucide="download" class="w-3.5 h-3.5 text-gold-300"></i>
               <span>Download Standalone Title Slide File</span>
             </button>
           </div>
@@ -226,12 +269,12 @@
   </main>
 
   <!-- ADD / EDIT MODAL -->
-  <div id="sessionModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden border border-slate-200 dark:border-slate-700">
-      
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
-        <h3 id="modalTitle" class="font-bold text-slate-900 dark:text-white">Schedule Presentation</h3>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+  <div id="sessionModal" class="fixed inset-0 bg-brand-950/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white dark:bg-brand-900 rounded-xl shadow-xl w-full max-w-md overflow-hidden border border-brand-100 dark:border-brand-700 max-h-[95vh] overflow-y-auto">
+
+      <div class="px-6 py-4 bg-brand-700 border-b-4 border-gold-500 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-white">Schedule Presentation</h3>
+        <button onclick="closeModal()" class="text-brand-200 hover:text-gold-300">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -240,89 +283,89 @@
         <input type="hidden" id="sessionId">
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
             Presenter Name *
           </label>
-          <input 
-            type="text" 
-            id="formPresenter" 
+          <input
+            type="text"
+            id="formPresenter"
             required
             placeholder="e.g. Alex Morgan"
-            class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"
+            class="w-full px-3 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"
           >
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
             Presentation Date (Select Monday) *
           </label>
           <!-- Ethiopian calendar is the only date selector; Gregorian date is shown automatically. -->
           <input type="hidden" id="formDate">
           <div class="mt-1">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+            <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
               የኢትዮጵያ ቀን (Ethiopian Calendar) *
             </label>
             <div class="grid grid-cols-3 gap-2">
-              <select id="ethiopianDay" aria-label="ቀን" onchange="updateGregorianFromEthiopian()" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"></select>
-              <select id="ethiopianMonth" aria-label="ወር" onchange="updateGregorianFromEthiopian()" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"></select>
-              <select id="ethiopianYear" aria-label="ዓመት" onchange="updateGregorianFromEthiopian()" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"></select>
+              <select id="ethiopianDay" aria-label="ቀን" onchange="updateGregorianFromEthiopian()" class="w-full px-3 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"></select>
+              <select id="ethiopianMonth" aria-label="ወር" onchange="updateGregorianFromEthiopian()" class="w-full px-3 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"></select>
+              <select id="ethiopianYear" aria-label="ዓመት" onchange="updateGregorianFromEthiopian()" class="w-full px-3 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"></select>
             </div>
             <p class="text-[11px] text-slate-400 mt-1">ቀኑን አንድ ጊዜ ብቻ ይምረጡ። The Gregorian date is filled in automatically.</p>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mt-3 mb-1">
+            <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mt-3 mb-1">
               Gregorian Date (Automatic)
             </label>
-            <input type="text" id="gregorianDateDisplay" readonly class="w-full px-3 py-2 text-sm bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-500 dark:text-slate-400 font-mono">
+            <input type="text" id="gregorianDateDisplay" readonly class="w-full px-3 py-2 text-sm bg-brand-50 dark:bg-brand-950/60 border border-brand-100 dark:border-brand-700 rounded-lg text-slate-500 dark:text-slate-400 font-mono">
             <p class="text-[11px] text-slate-400 mt-1">የሳምንቱ ቀን ሰኞ እንዲሆን በራስ-ሰር ይስተካከላል።</p>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
             Calculated Week Number
           </label>
-          <input 
-            type="text" 
-            id="formWeekDisplay" 
-            readonly 
-            disabled 
+          <input
+            type="text"
+            id="formWeekDisplay"
+            readonly
+            disabled
             placeholder="Auto-calculated from date..."
-            class="w-full px-3 py-2 text-sm bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-500 dark:text-slate-400 font-mono font-medium"
+            class="w-full px-3 py-2 text-sm bg-gold-50 dark:bg-brand-950/60 border border-gold-200 dark:border-gold-600/30 rounded-lg text-gold-700 dark:text-gold-300 font-mono font-medium"
           >
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
             Presentation Title / Topic *
           </label>
-          <input 
-            type="text" 
-            id="formTopic" 
+          <input
+            type="text"
+            id="formTopic"
             required
             placeholder="e.g. Introduction to Cloud Architecture"
-            class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"
+            class="w-full px-3 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"
           >
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
             Attach Presentation File (.pptx, .ppt, .pdf)
           </label>
-          <input 
-            type="file" 
-            id="formFile" 
+          <input
+            type="file"
+            id="formFile"
             accept=".pptx,.ppt,.pdf"
-            class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-slate-700 dark:file:text-slate-200"
+            class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-100 file:text-brand-800 hover:file:bg-gold-200 dark:file:bg-brand-700 dark:file:text-gold-200"
           >
-          <p id="existingFileNotice" class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 hidden font-medium"></p>
+          <p id="existingFileNotice" class="text-[11px] text-gold-700 dark:text-gold-400 mt-1 hidden font-medium"></p>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-semibold text-brand-700 dark:text-gold-200 uppercase tracking-wider mb-1">
             Status
           </label>
-          <select 
-            id="formStatus" 
-            class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none dark:text-white"
+          <select
+            id="formStatus"
+            class="w-full px-3 py-2 text-sm bg-brand-50/60 dark:bg-brand-950 border border-brand-100 dark:border-brand-700 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-gold-500 focus:outline-none dark:text-white"
           >
             <option value="Scheduled">Scheduled</option>
             <option value="Completed">Completed</option>
@@ -330,17 +373,17 @@
           </select>
         </div>
 
-        <div class="pt-4 flex items-center justify-end space-x-2 border-t border-slate-100 dark:border-slate-700">
-          <button 
-            type="button" 
-            onclick="closeModal()" 
-            class="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition"
+        <div class="pt-4 flex items-center justify-end space-x-2 border-t border-gold-200 dark:border-gold-600/30">
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="px-4 py-2 text-xs font-medium text-brand-700 dark:text-brand-100 hover:bg-brand-50 dark:hover:bg-brand-800 rounded-lg transition"
           >
             Cancel
           </button>
-          <button 
-            type="submit" 
-            class="px-4 py-2 text-xs font-medium bg-brand-500 hover:bg-brand-600 text-white rounded-lg transition shadow-sm"
+          <button
+            type="submit"
+            class="px-4 py-2 text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow-sm border-b-2 border-gold-500"
           >
             Save Presentation
           </button>
@@ -354,8 +397,8 @@
   <script>
     // PERMANENT PROGRAM START DATE: 13/07/2026 (YYYY-MM-DD format for local date math)
     const PROGRAM_START_ETHIOPIAN_DATE = { year: 2018, month: 11, day: 6 }; // 06 ሐምሌ 2018
-    const PROGRAM_START_DATE_STR = jdnToGregorianDate(ethiopianToJdn(PROGRAM_START_ETHIOPIAN_DATE.year, PROGRAM_START_ETHIOPIAN_DATE.month, PROGRAM_START_ETHIOPIAN_DATE.day)); 
-    
+    const PROGRAM_START_DATE_STR = jdnToGregorianDate(ethiopianToJdn(PROGRAM_START_ETHIOPIAN_DATE.year, PROGRAM_START_ETHIOPIAN_DATE.month, PROGRAM_START_ETHIOPIAN_DATE.day));
+
     // Core Data State
     let presentations = [];
     let selectedSessionId = null;
@@ -504,11 +547,11 @@
       const mondayTargetStr = getMondayOfWeek(targetDateStr);
       const start = parseLocalDate(PROGRAM_START_DATE_STR);
       const target = parseLocalDate(mondayTargetStr);
-      
+
       const diffTime = target.getTime() - start.getTime();
       const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
       const weekNum = Math.floor(diffDays / 7) + 1;
-      
+
       return weekNum > 0 ? weekNum : 1;
     }
 
@@ -516,7 +559,7 @@
     function autoCalculateWeekDisplay() {
       const rawDateVal = document.getElementById('formDate').value;
       if (!rawDateVal) return;
-      
+
       // Auto-snap calendar input to Monday
       const mondayStr = getMondayOfWeek(rawDateVal);
       document.getElementById('formDate').value = mondayStr;
@@ -538,8 +581,8 @@
       let filtered = [...presentations].sort((a, b) => a.date.localeCompare(b.date));
 
       if (searchQuery) {
-        filtered = filtered.filter(p => 
-          p.presenter.toLowerCase().includes(searchQuery) || 
+        filtered = filtered.filter(p =>
+          p.presenter.toLowerCase().includes(searchQuery) ||
           p.topic.toLowerCase().includes(searchQuery)
         );
       }
@@ -560,22 +603,22 @@
         const isSelected = p.id === selectedSessionId;
 
         const tr = document.createElement('tr');
-        tr.className = `border-b border-slate-100 dark:border-slate-700/60 hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition cursor-pointer ${isSelected ? 'bg-brand-50/50 dark:bg-brand-950/20' : ''}`;
+        tr.className = `border-b border-brand-50 dark:border-brand-800 hover:bg-gold-50/60 dark:hover:bg-brand-800/60 transition cursor-pointer ${isSelected ? 'bg-gold-50 dark:bg-brand-800 border-l-4 border-l-gold-500' : ''}`;
         tr.onclick = () => selectSessionForPreview(p.id);
 
-        let statusBadgeClass = 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300';
+        let statusBadgeClass = 'bg-brand-100 text-brand-700 dark:bg-brand-700/60 dark:text-brand-100';
         if (p.status === 'Completed') statusBadgeClass = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
-        if (p.status === 'Postponed') statusBadgeClass = 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+        if (p.status === 'Postponed') statusBadgeClass = 'bg-gold-100 text-gold-800 dark:bg-gold-900/40 dark:text-gold-300';
 
         // File download column button
-        const fileBtnHtml = p.fileData 
-          ? `<button onclick="downloadSpecificFile('${p.id}')" title="${escapeHtml(p.fileName)}" class="px-2 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 rounded text-xs font-medium flex items-center space-x-1 mx-auto hover:bg-emerald-100 transition"><i data-lucide="paperclip" class="w-3 h-3"></i><span>Download</span></button>` 
+        const fileBtnHtml = p.fileData
+          ? `<button onclick="downloadSpecificFile('${p.id}')" title="${escapeHtml(p.fileName)}" class="px-2 py-1 bg-gold-50 text-gold-800 border border-gold-200 dark:bg-gold-900/30 dark:text-gold-300 dark:border-gold-600/30 rounded text-xs font-medium flex items-center space-x-1 mx-auto hover:bg-gold-100 transition"><i data-lucide="paperclip" class="w-3 h-3"></i><span>Download</span></button>`
           : `<span class="text-xs text-slate-400">None</span>`;
 
         tr.innerHTML = `
-          <td class="py-3.5 px-4 font-mono font-semibold text-brand-600 dark:text-brand-400">Week ${weekNum}</td>
+          <td class="py-3.5 px-4 font-mono font-semibold text-brand-600 dark:text-gold-300">Week ${weekNum}</td>
           <td class="py-3.5 px-4 font-medium">${displayDate}</td>
-          <td class="py-3.5 px-4 font-semibold text-slate-900 dark:text-white">${escapeHtml(p.presenter)}</td>
+          <td class="py-3.5 px-4 font-semibold text-brand-900 dark:text-white">${escapeHtml(p.presenter)}</td>
           <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">${escapeHtml(p.topic)}</td>
           <td class="py-3.5 px-4 text-center" onclick="event.stopPropagation()">${fileBtnHtml}</td>
           <td class="py-3.5 px-4 text-center">
@@ -584,7 +627,7 @@
             </span>
           </td>
           <td class="py-3.5 px-4 text-right space-x-1" onclick="event.stopPropagation()">
-            <button onclick="openEditModal('${p.id}')" class="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <button onclick="openEditModal('${p.id}')" class="p-1 text-slate-400 hover:text-brand-600 dark:hover:text-gold-300">
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
             <button onclick="deleteSession('${p.id}')" class="p-1 text-slate-400 hover:text-red-500">
@@ -597,7 +640,7 @@
       });
 
       lucide.createIcons();
-      
+
       // Auto-select first item for preview if none selected
       if (!selectedSessionId && filtered.length > 0) {
         selectSessionForPreview(filtered[0].id);
@@ -699,7 +742,7 @@
       document.getElementById('modalTitle').textContent = 'Schedule Presentation';
       document.getElementById('sessionId').value = '';
       document.getElementById('formPresenter').value = '';
-      
+
       const defaultMonday = getMondayOfWeek(formatISO(new Date()));
       document.getElementById('formDate').value = defaultMonday;
       document.getElementById('formTopic').value = '';
@@ -743,7 +786,7 @@
 
     function handleSaveSession(e) {
       e.preventDefault();
-      
+
       const id = document.getElementById('sessionId').value;
       const presenter = document.getElementById('formPresenter').value.trim();
       const rawDate = document.getElementById('formDate').value;
@@ -756,11 +799,11 @@
         if (id) {
           const index = presentations.findIndex(p => p.id === id);
           if (index !== -1) {
-            presentations[index] = { 
-              id, 
-              presenter, 
-              date, 
-              topic, 
+            presentations[index] = {
+              id,
+              presenter,
+              date,
+              topic,
               status,
               fileName: fileName !== undefined ? fileName : (tempAttachedFileData ? tempAttachedFileData.name : null),
               fileData: fileData !== undefined ? fileData : (tempAttachedFileData ? tempAttachedFileData.data : null)
@@ -817,15 +860,15 @@
       const week = document.getElementById('previewWeek').textContent;
 
       const formattedText = `TITLE: ${topic}\nPRESENTER: ${presenter}\nDATE: ${date}\nWEEK: ${week}`;
-      
+
       navigator.clipboard.writeText(formattedText).then(() => {
         alert('Slide cover text copied to clipboard!');
       });
     }
 
     function downloadSlideHTML() {
-      const topic = document.getElementById('previewTopic').textContent;
-      const presenter = document.getElementById('previewPresenter').textContent;
+      const topic = escapeHtml(document.getElementById('previewTopic').textContent);
+      const presenter = escapeHtml(document.getElementById('previewPresenter').textContent);
       const date = document.getElementById('previewDate').textContent;
       const week = document.getElementById('previewWeek').textContent;
 
@@ -835,13 +878,15 @@
 <head>
   <meta charset="utf-8">
   <title>Title Slide - ${topic}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-    .slide { width: 80%; max-width: 900px; border: 2px solid #334155; padding: 60px; border-radius: 20px; background: #1e293b; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
-    .meta { font-size: 18px; color: #38bdf8; font-weight: bold; font-family: monospace; letter-spacing: 2px; }
+    body { font-family: 'Noto Sans Ethiopic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0a1a35; color: white; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .slide { width: 80%; max-width: 900px; border: 2px solid #d4a017; padding: 60px; border-radius: 20px; background: linear-gradient(135deg, #0a1a35 0%, #173564 55%, #1f4f9f 100%); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); position: relative; overflow: hidden; }
+    .slide::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, #b57f10, #efcb4d, #b57f10); }
+    .meta { font-size: 18px; color: #efcb4d; font-weight: bold; font-family: monospace; letter-spacing: 2px; }
     .title { font-size: 42px; margin: 25px 0 40px 0; line-height: 1.2; font-weight: 800; }
-    .footer { border-top: 1px solid #334155; padding-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
-    .presenter-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+    .footer { border-top: 1px solid rgba(212, 160, 23, 0.5); padding-top: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .presenter-label { font-size: 12px; color: #efcb4d; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
     .presenter-name { font-size: 22px; font-weight: 600; margin-top: 5px; }
   </style>
 </head>
@@ -877,7 +922,7 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
     // Initialize application on load
